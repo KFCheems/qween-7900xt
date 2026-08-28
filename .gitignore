@@ -1,0 +1,27 @@
+# Models - download separately after clone (see MODELS.md)
+models/
+*.gguf
+*.gguf.*
+mmproj*
+
+# Build artifacts & installers (prebuilt bin/ is committed instead)
+llama.cpp-master/
+llama.cpp.zip
+vulkan-sdk.exe
+vulkan-sdk-whitepaper.pdf
+
+# Logs & test dumps
+*.log
+responses-image-test*.json
+test.txt
+test.log
+
+# Local secrets (contains your API key - never commit)
+config.bat
+
+# Node
+node_modules/
+
+# OS
+Thumbs.db
+Desktop.ini
