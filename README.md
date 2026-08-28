@@ -2,6 +2,16 @@
 
 一个**可移植、可复用**的本地 LLM 部署项目。clone 下来 → 下载模型 → 直接运行。
 
+## 快速获取（推荐：直接下载发布版）
+
+不需要 clone 源码或编译，直接从 GitHub Release 下载即用：
+
+- **安装版** `Qween-LLM-Setup-v1.0.0.exe`（约 11MB，双击安装到 `C:\llm` 并自动首次自检）
+- **便携版** `qween-7900xt-v1.0.0-win64-portable.zip`（约 23MB，解压即用）
+
+> 发布地址：<https://github.com/KFCheems/qween-7900xt/releases>
+> 发布包由 `build-release.bat` 生成（依赖 7-Zip），每次更新后重新打包上传即可。
+
 ```
 公网用户
    │
@@ -33,7 +43,8 @@ https://ai.qqking.top  (Cloudflare Tunnel)
 ├── stop_public.bat    停止 8080 / 8081
 ├── chat.bat           本地交互式聊天（llama-cli，Qwen3.6）
 ├── bench.bat          性能测试（llama-bench）
-└── setup.bat          首次使用检查（bin/模型/config）
+├── setup.bat          首次使用检查（bin/模型/config）
+└── build-release.bat  打包发布版（便携 zip + 安装 exe，依赖 7-Zip）
 ```
 
 ## 硬件

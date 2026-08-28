@@ -19,6 +19,9 @@ test.log
 # Local secrets (contains your API key - never commit)
 config.bat
 
+# Built release packages (published via GitHub Release, not committed)
+dist/
+
 # Node
 node_modules/
 

@@ -1,0 +1,7 @@
+;!@Install@!UTF-8!
+Title="Qween LLM 本地大模型 (llama.cpp + Vulkan)"
+BeginPrompt="即将把 Qween LLM 安装到 C:\llm，是否继续？"
+InstallPath="C:\llm"
+GUIMode="2"
+RunProgram="setup.bat"
+;!@InstallEnd@!

@@ -1,0 +1,32 @@
+====================================================================
+  Qween LLM 本地大模型  -  快速开始
+  (llama.cpp + Vulkan + AMD RX 7900 XT)
+====================================================================
+
+一、首次使用（一次性）
+  1. 双击运行 setup.bat 自检
+  2. 下载模型到本目录 models\ 文件夹（共 3 个，详见 MODELS.md）：
+     - Qwen3.8-27B-Uncensored-Q4_K_M.gguf    ~16.8 GB   主模型（识图）
+     - mmproj-Qwen3.8-27B-Uncensored-f16.gguf ~0.93 GB  识图投影
+     - Qwen3.6-35B-A3B-UD-IQ4_XS.gguf        ~17.7 GB   备用文字模型
+  3. 编辑 config.bat，把 AUTH_TOKEN / UPSTREAM_KEY 换成你自己的密钥
+     （setup.bat 会自动从 config.example.bat 生成 config.bat）
+
+二、每天启动
+  - 双击 start_public.bat
+    → 自动启动 Qwen3.8 识图服务(127.0.0.1:8081) + 公网代理(127.0.0.1:8080)
+  - 停止：双击 stop_public.bat
+
+三、其他入口
+  - chat.bat   本地交互式聊天（Qwen3.6）
+  - server.bat 本地 Qwen3.6 服务（127.0.0.1:8080）
+  - bench.bat  性能测试
+
+四、API 调用（本地示例）
+  curl http://127.0.0.1:8080/v1/chat/completions ^
+    -H "Content-Type: application/json" ^
+    -H "Authorization: Bearer <你的TOKEN>" ^
+    -d "{\"model\":\"qwen3.8-uncensored\",\"messages\":[{\"role\":\"user\",\"content\":\"你好\"}],\"max_tokens\":512}"
+
+五、公网访问
+  Cloudflare 隧道指向 127.0.0.1:8080（隧道配置需自行维护）
